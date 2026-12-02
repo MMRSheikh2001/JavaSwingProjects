@@ -11,6 +11,8 @@ import hotelreservationsystem.views.users.UserBookRoomView;
 import hotelreservationsystem.views.users.UserCancelReservationView;
 import hotelreservationsystem.views.users.UserMakePaymentView;
 import hotelreservationsystem.views.users.UserReservationHistoryView;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 /**
  *
@@ -31,11 +33,18 @@ public class UserDashboard extends javax.swing.JFrame {
     }
     
     public UserDashboard(User user) {
-        initComponents();
-        this.user = user;
-       
-        txtTotalUserReservations.setText("" + reservationDao.countByUserId(user.getId()));
-    }
+    initComponents();
+    this.user = user;
+
+    refreshReservationCount();
+
+    addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowActivated(WindowEvent e) {
+            refreshReservationCount();
+        }
+    });
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -235,6 +244,10 @@ public class UserDashboard extends javax.swing.JFrame {
             }
         });
     }
+    private void refreshReservationCount() {
+    int total = reservationDao.countByUserId(user.getId());
+    txtTotalUserReservations.setText(String.valueOf(total));
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAllReservations;
@@ -245,5 +258,6 @@ public class UserDashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JTextField txtTotalUserReservations;
+  
     // End of variables declaration//GEN-END:variables
 }
